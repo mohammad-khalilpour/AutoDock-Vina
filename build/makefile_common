@@ -35,6 +35,30 @@ else
 LIBS = -l boost_thread${threadmt}${BOOST_LIB_VERSION} -l boost_serialization${BOOST_LIB_VERSION} -l boost_filesystem${BOOST_LIB_VERSION} -l boost_program_options${BOOST_LIB_VERSION}#-l pthread
 endif
 
+# OpenMP configuration
+OPENMP ?= 0
+
+ifeq ($(OPENMP),1)
+
+    ifeq ($(shell uname -s),Darwin)
+
+        OMP_PREFIX := $(shell brew --prefix libomp)
+
+        CFLAGS += -Xpreprocessor -fopenmp
+        CFLAGS += -I$(OMP_PREFIX)/include
+
+        LIBS += -L$(OMP_PREFIX)/lib -lomp
+        LIBS += -Wl,-rpath,$(OMP_PREFIX)/lib
+
+    else
+
+        CFLAGS += -fopenmp
+        LIBS += -fopenmp
+
+    endif
+
+endif
+
 .SUFFIXES: .cpp .o
 
 %.o : ../../../src/lib/%.cpp 

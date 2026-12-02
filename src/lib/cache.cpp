@@ -22,6 +22,11 @@
 
 #include <chrono>
 #include <iostream>
+#ifdef _OPENMP
+#include <omp.h>
+#endif
+
+
 #include "cache.h"
 #include "model.h"
 #include "precalculate.h"
@@ -472,11 +477,14 @@ void cache::populate(const model &m, const precalculate &p, const szv &atom_type
 	}
 	if(needed.empty())
 		return;
-	flv affinities(needed.size());
 
 	sz nat = num_atom_types(atom_type::XS);
 
 	grid& g = m_grids[needed.front()];
+
+	const sz nx = g.m_data.dim0();
+	const sz ny = g.m_data.dim1();
+	const sz nz = g.m_data.dim2();
 
 	const fl cutoff_sqr = p.cutoff_sqr();
 
@@ -485,36 +493,41 @@ void cache::populate(const model &m, const precalculate &p, const szv &atom_type
 
 	auto start = std::chrono::steady_clock::now();
 
-	VINA_FOR(z, g.m_data.dim2()) {
-		VINA_FOR(y, g.m_data.dim1()) {
-			VINA_FOR(x, g.m_data.dim0()){
-				std::fill(affinities.begin(), affinities.end(), 0);
-				vec probe_coords; probe_coords = g.index_to_argument(x, y, z);
-				const szv& possibilities = ig.possibilities(probe_coords);
-				VINA_FOR_IN(possibilities_i, possibilities) {
-					const sz i = possibilities[possibilities_i];
-					const atom& a = m.grid_atoms[i];
-					const sz t1 = a.get(atom_type::XS);
-					if(t1 >= nat) continue;
-					const fl r2 = vec_distance_sqr(a.coords, probe_coords);
-					if(r2 <= cutoff_sqr) {
-						VINA_FOR_IN(j, needed) {
-							const sz t2 = needed[j];
-							assert(t2 < nat);
-							const sz type_pair_index = triangular_matrix_index_permissive(nat, t1, t2);
-							affinities[j] += p.eval_fast(type_pair_index, r2);
+#pragma omp parallel
+	{
+		flv affinities(needed.size());
+
+#pragma omp for collapse(2) schedule(static)
+		for (sz z = 0; z < nz; ++z) {
+			for (sz y = 0; y < ny; ++y) {
+				for (sz x = 0; x < nx; ++x) {
+					std::fill(affinities.begin(), affinities.end(), 0);
+					vec probe_coords; probe_coords = g.index_to_argument(x, y, z);
+					const szv& possibilities = ig.possibilities(probe_coords);
+					VINA_FOR_IN(possibilities_i, possibilities) {
+						const sz i = possibilities[possibilities_i];
+						const atom& a = m.grid_atoms[i];
+						const sz t1 = a.get(atom_type::XS);
+						if(t1 >= nat) continue;
+						const fl r2 = vec_distance_sqr(a.coords, probe_coords);
+						if(r2 <= cutoff_sqr) {
+							VINA_FOR_IN(j, needed) {
+								const sz t2 = needed[j];
+								assert(t2 < nat);
+								const sz type_pair_index = triangular_matrix_index_permissive(nat, t1, t2);
+								affinities[j] += p.eval_fast(type_pair_index, r2);
+							}
 						}
 					}
-				}
-				VINA_FOR_IN(j, needed) {
-					sz t = needed[j];
-					assert(t < nat);
-					m_grids[t].m_data(x, y, z) = affinities[j];
+					VINA_FOR_IN(j, needed) {
+						sz t = needed[j];
+						assert(t < nat);
+						m_grids[t].m_data(x, y, z) = affinities[j];
+					}
 				}
 			}
 		}
 	}
-
 	auto end = std::chrono::steady_clock::now();
 
 	double elapsed =
