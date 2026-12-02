@@ -20,6 +20,8 @@
 
 */
 
+#include <chrono>
+#include <iostream>
 #include "cache.h"
 #include "model.h"
 #include "precalculate.h"
@@ -481,6 +483,8 @@ void cache::populate(const model &m, const precalculate &p, const szv &atom_type
 	grid_dims gd_reduced = szv_grid_dims(m_gd);
 	szv_grid ig(m, gd_reduced, cutoff_sqr);
 
+	auto start = std::chrono::steady_clock::now();
+
 	VINA_FOR(x, g.m_data.dim0()) {
 		VINA_FOR(y, g.m_data.dim1()) {
 			VINA_FOR(z, g.m_data.dim2()) {
@@ -510,4 +514,14 @@ void cache::populate(const model &m, const precalculate &p, const szv &atom_type
 			}
 		}
 	}
+
+	auto end = std::chrono::steady_clock::now();
+
+	double elapsed =
+		std::chrono::duration<double, std::milli>(
+			end - start
+		).count();
+
+	std::cerr << "\nGRID_LOOP_RUNTIME_MS: "
+			  << elapsed << std::endl;
 }
