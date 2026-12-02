@@ -5,4 +5,8 @@ build/python/vina/vina_wrapper.py
 build/python/vina.egg-info/
 build/python/build/
 
+inputs/input/1iep_ligand_out.pdbqt
+build/mac/release/vina
+build/mac/release/vina_split
+
 .idea
