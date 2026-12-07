@@ -21,6 +21,11 @@
 */
 
 #include <iostream>
+#include <chrono>
+#include <ctime>
+#include <cstdlib>
+#include <iomanip>
+#include <sstream>
 #include <set>
 #include <string>
 #include <vector> // ligand paths
@@ -66,7 +71,55 @@ void check_occurrence(boost::program_options::variables_map& vm, boost::program_
 	}
 }
 
+// Application-level instrumentation. Enable with PROFILE=1.
+class ProfileTimer {
+    using Clock = std::chrono::steady_clock;
+    const char* name;
+    bool active;
+    Clock::time_point wall_start;
+    std::clock_t cpu_start;
+
+public:
+    ProfileTimer(const char* label, bool enabled)
+        : name(label), active(enabled), cpu_start(0) {
+        if (active) {
+            wall_start = Clock::now();
+            cpu_start = std::clock();
+        }
+    }
+
+    ProfileTimer(const ProfileTimer&) = delete;
+    ProfileTimer& operator=(const ProfileTimer&) = delete;
+
+    void stop() {
+        if (!active) return;
+        active = false;
+        const auto cpu_end = std::clock();
+        const auto wall_end = Clock::now();
+        const double wall_ms = std::chrono::duration<double, std::milli>(
+            wall_end - wall_start).count();
+        std::ostringstream out;
+        out << std::fixed << std::setprecision(6)
+            << "\nPROFILE_" << name << "_WALL_MS: " << wall_ms << '\n';
+        if (cpu_start != static_cast<std::clock_t>(-1) &&
+            cpu_end != static_cast<std::clock_t>(-1) && cpu_end >= cpu_start) {
+            const double cpu_ms = 1000.0 *
+                (static_cast<double>(cpu_end) - static_cast<double>(cpu_start)) / CLOCKS_PER_SEC;
+            out << "PROFILE_" << name << "_CPU_MS: " << cpu_ms << '\n';
+        }
+        std::cout << out.str();
+    }
+
+    ~ProfileTimer() noexcept {
+        try { stop(); } catch (...) { /* Profiling must not mask application errors. */ }
+    }
+};
+
 int main(int argc, char* argv[]) {
+    const char* profile_env = std::getenv("PROFILE");
+    const bool profiling = profile_env && std::string(profile_env) == "1";
+    ProfileTimer total_timer("TOTAL", profiling);
+    ProfileTimer arguments_timer("ARGUMENTS", profiling);
 	using namespace boost::program_options;
 	const std::string git_version = VERSION;
 	const std::string version_string = "AutoDock Vina " + git_version;
@@ -390,82 +443,156 @@ Thank you!\n";
 			std::cout << "\n";
 		}
 
+		arguments_timer.stop();
+		ProfileTimer initialization_timer("INITIALIZATION", profiling);
 		Vina v(sf_name, cpu, seed, verbosity, no_refine);
+		initialization_timer.stop();
 
 		// rigid_name variable can be ignored for AD4
-		if (vm.count("receptor") || vm.count("flex"))
+		if (vm.count("receptor") || vm.count("flex")) {
+			ProfileTimer timer("RECEPTOR_LOADING", profiling);
 			v.set_receptor(rigid_name, flex_name);
+		}
 
 		// Technically we don't have to initialize weights,
 		// because they are initialized during the Vina object creation with the default weights
 		// but we still do it in case the user decided to change them
 		if (sf_name.compare("vina") == 0) {
-			v.set_vina_weights(weight_gauss1, weight_gauss2, weight_repulsion,
+			{
+				ProfileTimer timer("SCORING_SETUP", profiling);
+				v.set_vina_weights(weight_gauss1, weight_gauss2, weight_repulsion,
 							   weight_hydrophobic, weight_hydrogen, weight_glue, weight_rot);
+			}
 		} else if (sf_name.compare("vinardo") == 0) {
-			v.set_vinardo_weights(weight_vinardo_gauss1, weight_vinardo_repulsion,
+			{
+				ProfileTimer timer("SCORING_SETUP", profiling);
+				v.set_vinardo_weights(weight_vinardo_gauss1, weight_vinardo_repulsion,
 								  weight_vinardo_hydrophobic, weight_vinardo_hydrogen, weight_glue, weight_rot);
+			}
 		} else {
-			v.set_ad4_weights(weight_ad4_vdw, weight_ad4_hb, weight_ad4_elec,
+			{
+				ProfileTimer timer("SCORING_SETUP", profiling);
+				v.set_ad4_weights(weight_ad4_vdw, weight_ad4_hb, weight_ad4_elec,
 							  weight_ad4_dsolv, weight_glue, weight_ad4_rot);
-			v.load_maps(maps);
+			}
+			{
+				ProfileTimer timer("MAP_LOADING", profiling);
+				v.load_maps(maps);
+			}
 
 			// It works, but why would you do this?!
 			if (vm.count("write_maps"))
-				v.write_maps(out_maps);
+				{
+					ProfileTimer timer("MAP_OUTPUT", profiling);
+					v.write_maps(out_maps);
+				}
 		}
 
 		if (vm.count("ligand")) {
-			v.set_ligand_from_file(ligand_names);
+			{
+				ProfileTimer timer("LIGAND_LOADING", profiling);
+				v.set_ligand_from_file(ligand_names);
+			}
 
 			if (sf_name.compare("vina") == 0 || sf_name.compare("vinardo") == 0) {
 				if (vm.count("maps")) {
-					v.load_maps(maps);
+					{
+						ProfileTimer timer("MAP_LOADING", profiling);
+						v.load_maps(maps);
+					}
 				} else {
 					// Will compute maps only for Vina atom types in the ligand(s)
 					// In the case users ask for score and local only with the autobox arg, we compute the optimal box size for it/them.
 					if ((score_only || local_only) && autobox) {
 						std::vector<double> dim = v.grid_dimensions_from_ligand(buffer_size);
-						v.compute_vina_maps(dim[0], dim[1], dim[2], dim[3], dim[4], dim[5], grid_spacing, force_even_voxels);
+						{
+							ProfileTimer timer("GRID", profiling);
+							v.compute_vina_maps(dim[0], dim[1], dim[2], dim[3], dim[4], dim[5], grid_spacing, force_even_voxels);
+						}
 					} else {
-						v.compute_vina_maps(center_x, center_y, center_z, size_x, size_y, size_z, grid_spacing, force_even_voxels);
+						{
+							ProfileTimer timer("GRID", profiling);
+							v.compute_vina_maps(center_x, center_y, center_z, size_x, size_y, size_z, grid_spacing, force_even_voxels);
+						}
 					}
 
 					if (vm.count("write_maps"))
-						v.write_maps(out_maps);
+						{
+							ProfileTimer timer("MAP_OUTPUT", profiling);
+							v.write_maps(out_maps);
+						}
 				}
 			}
 
 			if (randomize_only) {
-				v.randomize();
-				v.write_pose(out_name);
+				{
+					ProfileTimer timer("RANDOMIZE", profiling);
+					v.randomize();
+				}
+				{
+					ProfileTimer timer("OUTPUT", profiling);
+					v.write_pose(out_name);
+				}
 			} else if (score_only) {
 				std::vector<double> energies;
 				if (std::isnan(unbound_energy)) {
-					energies = v.score();
+					{
+						ProfileTimer timer("SCORING", profiling);
+						energies = v.score();
+					}
 				} else {
-					energies = v.score(unbound_energy);
+					{
+						ProfileTimer timer("SCORING", profiling);
+						energies = v.score(unbound_energy);
+					}
 				}
-				v.show_score(energies);
+				{
+					ProfileTimer timer("SCORE_OUTPUT", profiling);
+					v.show_score(energies);
+				}
 			} else if (local_only) {
 				std::vector<double> energies;
-				energies = v.optimize();
-				v.write_pose(out_name);
-				v.show_score(energies);
+				{
+					ProfileTimer timer("LOCAL_OPTIMIZATION", profiling);
+					energies = v.optimize();
+				}
+				{
+					ProfileTimer timer("OUTPUT", profiling);
+					v.write_pose(out_name);
+				}
+				{
+					ProfileTimer timer("SCORE_OUTPUT", profiling);
+					v.show_score(energies);
+				}
 			} else {
-				v.global_search(exhaustiveness, num_modes, min_rmsd, max_evals);
-				v.write_poses(out_name, num_modes, energy_range);
+				{
+					ProfileTimer timer("GLOBAL_SEARCH", profiling);
+					v.global_search(exhaustiveness, num_modes, min_rmsd, max_evals);
+				}
+				{
+					ProfileTimer timer("OUTPUT", profiling);
+					v.write_poses(out_name, num_modes, energy_range);
+				}
 			}
 		} else if (vm.count("batch")) {
 			if (sf_name.compare("vina") == 0 || sf_name.compare("vinardo") == 0) {
 				if (vm.count("maps")) {
-					v.load_maps(maps);
+					{
+						ProfileTimer timer("MAP_LOADING", profiling);
+						v.load_maps(maps);
+					}
 				} else {
 					// Will compute maps for all Vina atom types
-					v.compute_vina_maps(center_x, center_y, center_z, size_x, size_y, size_z, grid_spacing);
+					{
+						ProfileTimer timer("GRID", profiling);
+						v.compute_vina_maps(center_x, center_y, center_z, size_x, size_y, size_z, grid_spacing);
+					}
 
 					if (vm.count("write_maps"))
-						v.write_maps(out_maps);
+						{
+							ProfileTimer timer("MAP_OUTPUT", profiling);
+							v.write_maps(out_maps);
+						}
 				}
 			}
 
@@ -507,7 +634,10 @@ Thank you!\n";
 				}
 
 				try {
-					v.set_ligand_from_file(batch_ligand_names[i]);
+					{
+						ProfileTimer timer("LIGAND_LOADING", profiling);
+						v.set_ligand_from_file(batch_ligand_names[i]);
+					}
 				}
 				catch(pdbqt_parse_error& e) {
 					std::cerr << e.what();
@@ -517,20 +647,44 @@ Thank you!\n";
 				}
 
 				if (randomize_only) {
-					v.randomize();
-					v.write_pose(out_name);
+					{
+						ProfileTimer timer("RANDOMIZE", profiling);
+						v.randomize();
+					}
+					{
+						ProfileTimer timer("OUTPUT", profiling);
+						v.write_pose(out_name);
+					}
 				} else if (score_only) {
 					if (std::isnan(unbound_energy)) {
-						v.score();
+						{
+							ProfileTimer timer("SCORING", profiling);
+							v.score();
+						}
 					} else {
-						v.score(unbound_energy);
+						{
+							ProfileTimer timer("SCORING", profiling);
+							v.score(unbound_energy);
+						}
 					}
 				} else if (local_only) {
-					v.optimize();
-					v.write_pose(out_name);
+					{
+						ProfileTimer timer("LOCAL_OPTIMIZATION", profiling);
+						v.optimize();
+					}
+					{
+						ProfileTimer timer("OUTPUT", profiling);
+						v.write_pose(out_name);
+					}
 				} else {
-					v.global_search(exhaustiveness, num_modes, min_rmsd, max_evals);
-					v.write_poses(out_name, num_modes, energy_range);
+					{
+						ProfileTimer timer("GLOBAL_SEARCH", profiling);
+						v.global_search(exhaustiveness, num_modes, min_rmsd, max_evals);
+					}
+					{
+						ProfileTimer timer("OUTPUT", profiling);
+						v.write_poses(out_name, num_modes, energy_range);
+					}
 				}
 			}
 			if (repeated_names.size()) {
