@@ -1,3 +1,4 @@
+
 import subprocess
 import statistics
 import os
@@ -17,9 +18,15 @@ CONFIGURATIONS = [
     ("Loop interchange", "vina_optimized", 1),
     ("OpenMP (4 threads)", "vina_nonoptimized_openmp", 4),
     ("OpenMP (8 threads)", "vina_nonoptimized_openmp", 8),
-    ("OpenMP Loop interchange(4 threads)", "vina_openmp", 4),
-    ("OpenMP Loop interchange(8 threads)", "vina_openmp", 8),
+    ("OpenMP Loop interchange (4 threads)", "vina_openmp", 4),
+    ("OpenMP Loop interchange (8 threads)", "vina_openmp", 8),
 ]
+
+METRICS = {
+    "runtime_ms": "GRID_LOOP_RUNTIME_MS",
+    "cpu_time_ms": "GRID_CPU_TIME_MS",
+    "average_cores": "GRID_AVERAGE_CORES",
+}
 
 
 def benchmark(executable, threads, space):
@@ -29,56 +36,51 @@ def benchmark(executable, threads, space):
         "--ligand", f"{INPUT_DIR}/1iep_ligand.pdbqt",
         "--seed", "125",
         "--exhaustiveness", "32",
-        "--spacing", f"{space}",
+        "--spacing", str(space),
         "--config", f"{INPUT_DIR}/receptor.box.txt",
         "--cpu", str(CPU),
     ]
 
     env = os.environ.copy()
+    env["GRID_ONLY"] = "1"
     env["OMP_NUM_THREADS"] = str(threads)
     env["OMP_DYNAMIC"] = "FALSE"
 
-    process = subprocess.Popen(
+    process = subprocess.run(
         command,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
-        bufsize=1,
         env=env,
+        check=True,
     )
 
-    try:
-        for line in process.stdout:
-            match = re.search(
-                r"GRID_LOOP_RUNTIME_MS:\s*([\d.eE+-]+)",
-                line
-            )
+    measurements = {}
 
-            if match:
-                return float(match.group(1))
-
-        raise RuntimeError(
-            f"No grid runtime found for {executable}"
+    for name, output_label in METRICS.items():
+        match = re.search(
+            rf"{output_label}:\s*([\d.eE+-]+)",
+            process.stdout,
         )
 
-    finally:
-        if process.poll() is None:
-            process.terminate()
+        if not match:
+            raise RuntimeError(
+                f"No {output_label} found for {executable}\n"
+                f"{process.stdout}"
+            )
 
-            try:
-                process.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait()
+        measurements[name] = float(match.group(1))
 
-        process.stdout.close()
+    return measurements
 
 
 def main():
     for space in SPACING:
-        print(f"space: {space}")
+        print(f"\nSpacing: {space}")
+
         results = {
-            name: [] for name, _, _ in CONFIGURATIONS
+            name: []
+            for name, _, _ in CONFIGURATIONS
         }
 
         # Benchmark runs
@@ -90,45 +92,78 @@ def main():
             random.shuffle(configurations)
 
             for name, executable, threads in configurations:
-                elapsed = benchmark(executable, threads, space)
-                results[name].append(elapsed)
+                measurement = benchmark(
+                    executable, threads, space
+                )
 
-                print(f"{name:<25} {elapsed:>10.3f} ms")
+                results[name].append(measurement)
 
-        baseline = statistics.mean(results["Baseline"])
+                print(
+                    f"{name:<40}"
+                    f"Runtime: {measurement['runtime_ms']:>10.3f} ms  "
+                    f"CPU: {measurement['cpu_time_ms']:>10.3f} ms  "
+                    f"Cores: {measurement['average_cores']:>6.3f}"
+                )
 
-        print("\n" + "=" * 95)
-        print("BENCHMARK RESULTS")
-        print("=" * 95)
-
-        print(
-            f"{'Configuration':<25}"
-            f"{'Mean (ms)':>12}"
-            f"{'Median':>12}"
-            f"{'Std Dev':>12}"
-            f"{'Min':>12}"
-            f"{'Max':>12}"
-            f"{'Speedup':>10}"
+        baseline = statistics.mean(
+            r["runtime_ms"] for r in results["Baseline"]
         )
 
-        for name, values in results.items():
-            mean = statistics.mean(values)
-            median = statistics.median(values)
-            std = statistics.stdev(values) if len(values) > 1 else 0
-            speedup = baseline / mean
+        # Print statistics for each metric
+        for metric, title in [
+            ("runtime_ms", "WALL-CLOCK RUNTIME (ms)"),
+            ("cpu_time_ms", "CPU TIME (ms)"),
+            ("average_cores", "AVERAGE UTILIZED CORES"),
+        ]:
+            print("\n" + "=" * 120)
+            print(title)
+            print("=" * 120)
 
-            print(
-                f"{name:<25}"
-                f"{mean:>12.3f}"
-                f"{median:>12.3f}"
-                f"{std:>12.3f}"
-                f"{min(values):>12.3f}"
-                f"{max(values):>12.3f}"
-                f"{speedup:>9.2f}x"
+            header = (
+                f"{'Configuration':<40}"
+                f"{'Mean':>12}"
+                f"{'Median':>12}"
+                f"{'Std Dev':>12}"
+                f"{'Min':>12}"
+                f"{'Max':>12}"
             )
 
+            if metric == "runtime_ms":
+                header += f"{'Speedup':>10}"
+
+            print(header)
+
+            for name, measurements in results.items():
+                values = [
+                    r[metric] for r in measurements
+                ]
+
+                mean = statistics.mean(values)
+                median = statistics.median(values)
+                std = (
+                    statistics.stdev(values)
+                    if len(values) > 1 else 0
+                )
+
+                row = (
+                    f"{name:<40}"
+                    f"{mean:>12.3f}"
+                    f"{median:>12.3f}"
+                    f"{std:>12.3f}"
+                    f"{min(values):>12.3f}"
+                    f"{max(values):>12.3f}"
+                )
+
+                if metric == "runtime_ms":
+                    speedup = baseline / mean
+                    row += f"{speedup:>9.2f}x"
+
+                print(row)
+
         # Save individual measurements
-        with open(f"benchmark_results_space{space}.csv", "w", newline="") as file:
+        filename = f"benchmark_results_space{space}.csv"
+
+        with open(filename, "w", newline="") as file:
             writer = csv.writer(file)
 
             writer.writerow([
@@ -136,20 +171,24 @@ def main():
                 "threads",
                 "spacing",
                 "run",
-                "runtime_ms"
+                "runtime_ms",
+                "cpu_time_ms",
+                "average_cores",
             ])
 
             for name, _, threads in CONFIGURATIONS:
-                for i, elapsed in enumerate(results[name]):
+                for i, measurement in enumerate(results[name]):
                     writer.writerow([
                         name,
                         threads,
                         space,
                         i + 1,
-                        elapsed
-                    ])
+                        measurement["runtime_ms"],
+                        measurement["cpu_time_ms"],
+                        measurement["average_cores"],
+                        ])
 
-        print(f"\nResults saved to benchmark_results_space{space}.csv")
+        print(f"\nResults saved to {filename}")
 
 
 if __name__ == "__main__":

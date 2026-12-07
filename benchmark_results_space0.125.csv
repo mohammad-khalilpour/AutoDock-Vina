@@ -1,181 +1,181 @@
-configuration,threads,spacing,run,runtime_ms
-Baseline,1,0.125,1,5212.24
-Baseline,1,0.125,2,5192.81
-Baseline,1,0.125,3,5081.55
-Baseline,1,0.125,4,5081.53
-Baseline,1,0.125,5,5077.65
-Baseline,1,0.125,6,5077.99
-Baseline,1,0.125,7,5156.08
-Baseline,1,0.125,8,5080.34
-Baseline,1,0.125,9,5136.14
-Baseline,1,0.125,10,5029.82
-Baseline,1,0.125,11,5021.96
-Baseline,1,0.125,12,5037.89
-Baseline,1,0.125,13,5017.44
-Baseline,1,0.125,14,5097.68
-Baseline,1,0.125,15,5191.86
-Baseline,1,0.125,16,5216.95
-Baseline,1,0.125,17,5183.39
-Baseline,1,0.125,18,5318.12
-Baseline,1,0.125,19,5131.23
-Baseline,1,0.125,20,5094.32
-Baseline,1,0.125,21,5117.56
-Baseline,1,0.125,22,5191.24
-Baseline,1,0.125,23,5134.0
-Baseline,1,0.125,24,5105.81
-Baseline,1,0.125,25,5180.47
-Baseline,1,0.125,26,5331.08
-Baseline,1,0.125,27,5209.62
-Baseline,1,0.125,28,5219.17
-Baseline,1,0.125,29,5218.68
-Baseline,1,0.125,30,5253.32
-Loop interchange,1,0.125,1,5046.33
-Loop interchange,1,0.125,2,5006.1
-Loop interchange,1,0.125,3,4955.84
-Loop interchange,1,0.125,4,4990.64
-Loop interchange,1,0.125,5,5106.34
-Loop interchange,1,0.125,6,5044.41
-Loop interchange,1,0.125,7,5042.74
-Loop interchange,1,0.125,8,5193.15
-Loop interchange,1,0.125,9,5077.91
-Loop interchange,1,0.125,10,5195.21
-Loop interchange,1,0.125,11,5023.2
-Loop interchange,1,0.125,12,5021.88
-Loop interchange,1,0.125,13,5062.79
-Loop interchange,1,0.125,14,5047.96
-Loop interchange,1,0.125,15,5076.37
-Loop interchange,1,0.125,16,5127.16
-Loop interchange,1,0.125,17,5173.99
-Loop interchange,1,0.125,18,5210.24
-Loop interchange,1,0.125,19,5083.47
-Loop interchange,1,0.125,20,5047.55
-Loop interchange,1,0.125,21,5059.98
-Loop interchange,1,0.125,22,5098.09
-Loop interchange,1,0.125,23,5111.62
-Loop interchange,1,0.125,24,5066.2
-Loop interchange,1,0.125,25,5089.04
-Loop interchange,1,0.125,26,5117.29
-Loop interchange,1,0.125,27,5058.77
-Loop interchange,1,0.125,28,5247.62
-Loop interchange,1,0.125,29,5179.12
-Loop interchange,1,0.125,30,5121.25
-OpenMP (4 threads),4,0.125,1,1868.26
-OpenMP (4 threads),4,0.125,2,1824.18
-OpenMP (4 threads),4,0.125,3,1745.03
-OpenMP (4 threads),4,0.125,4,1851.82
-OpenMP (4 threads),4,0.125,5,1497.96
-OpenMP (4 threads),4,0.125,6,1689.55
-OpenMP (4 threads),4,0.125,7,1779.61
-OpenMP (4 threads),4,0.125,8,1794.31
-OpenMP (4 threads),4,0.125,9,1432.78
-OpenMP (4 threads),4,0.125,10,1775.93
-OpenMP (4 threads),4,0.125,11,1698.6
-OpenMP (4 threads),4,0.125,12,1495.16
-OpenMP (4 threads),4,0.125,13,1761.07
-OpenMP (4 threads),4,0.125,14,1450.39
-OpenMP (4 threads),4,0.125,15,1947.32
-OpenMP (4 threads),4,0.125,16,1808.06
-OpenMP (4 threads),4,0.125,17,1799.56
-OpenMP (4 threads),4,0.125,18,1434.29
-OpenMP (4 threads),4,0.125,19,1765.73
-OpenMP (4 threads),4,0.125,20,1600.64
-OpenMP (4 threads),4,0.125,21,1578.14
-OpenMP (4 threads),4,0.125,22,1449.43
-OpenMP (4 threads),4,0.125,23,1950.89
-OpenMP (4 threads),4,0.125,24,1860.79
-OpenMP (4 threads),4,0.125,25,1492.45
-OpenMP (4 threads),4,0.125,26,2125.99
-OpenMP (4 threads),4,0.125,27,1665.74
-OpenMP (4 threads),4,0.125,28,1642.77
-OpenMP (4 threads),4,0.125,29,1910.14
-OpenMP (4 threads),4,0.125,30,1899.58
-OpenMP (8 threads),8,0.125,1,1061.13
-OpenMP (8 threads),8,0.125,2,897.309
-OpenMP (8 threads),8,0.125,3,972.179
-OpenMP (8 threads),8,0.125,4,1038.8
-OpenMP (8 threads),8,0.125,5,1047.67
-OpenMP (8 threads),8,0.125,6,1113.73
-OpenMP (8 threads),8,0.125,7,1046.97
-OpenMP (8 threads),8,0.125,8,1174.18
-OpenMP (8 threads),8,0.125,9,1015.65
-OpenMP (8 threads),8,0.125,10,1067.63
-OpenMP (8 threads),8,0.125,11,966.975
-OpenMP (8 threads),8,0.125,12,1003.91
-OpenMP (8 threads),8,0.125,13,1035.76
-OpenMP (8 threads),8,0.125,14,951.705
-OpenMP (8 threads),8,0.125,15,1030.67
-OpenMP (8 threads),8,0.125,16,1074.29
-OpenMP (8 threads),8,0.125,17,1036.37
-OpenMP (8 threads),8,0.125,18,930.786
-OpenMP (8 threads),8,0.125,19,1151.9
-OpenMP (8 threads),8,0.125,20,995.81
-OpenMP (8 threads),8,0.125,21,1018.16
-OpenMP (8 threads),8,0.125,22,1038.52
-OpenMP (8 threads),8,0.125,23,876.906
-OpenMP (8 threads),8,0.125,24,940.647
-OpenMP (8 threads),8,0.125,25,1052.4
-OpenMP (8 threads),8,0.125,26,1022.49
-OpenMP (8 threads),8,0.125,27,1037.32
-OpenMP (8 threads),8,0.125,28,974.395
-OpenMP (8 threads),8,0.125,29,1059.17
-OpenMP (8 threads),8,0.125,30,956.405
-OpenMP Loop interchange(4 threads),4,0.125,1,1337.95
-OpenMP Loop interchange(4 threads),4,0.125,2,1343.25
-OpenMP Loop interchange(4 threads),4,0.125,3,1678.24
-OpenMP Loop interchange(4 threads),4,0.125,4,1864.96
-OpenMP Loop interchange(4 threads),4,0.125,5,1342.04
-OpenMP Loop interchange(4 threads),4,0.125,6,1341.54
-OpenMP Loop interchange(4 threads),4,0.125,7,1687.43
-OpenMP Loop interchange(4 threads),4,0.125,8,1343.89
-OpenMP Loop interchange(4 threads),4,0.125,9,1605.55
-OpenMP Loop interchange(4 threads),4,0.125,10,1737.46
-OpenMP Loop interchange(4 threads),4,0.125,11,1796.29
-OpenMP Loop interchange(4 threads),4,0.125,12,1607.51
-OpenMP Loop interchange(4 threads),4,0.125,13,1681.84
-OpenMP Loop interchange(4 threads),4,0.125,14,1673.0
-OpenMP Loop interchange(4 threads),4,0.125,15,1355.53
-OpenMP Loop interchange(4 threads),4,0.125,16,1739.07
-OpenMP Loop interchange(4 threads),4,0.125,17,1365.51
-OpenMP Loop interchange(4 threads),4,0.125,18,1719.55
-OpenMP Loop interchange(4 threads),4,0.125,19,1847.14
-OpenMP Loop interchange(4 threads),4,0.125,20,1705.4
-OpenMP Loop interchange(4 threads),4,0.125,21,1341.21
-OpenMP Loop interchange(4 threads),4,0.125,22,1614.19
-OpenMP Loop interchange(4 threads),4,0.125,23,1552.85
-OpenMP Loop interchange(4 threads),4,0.125,24,1614.93
-OpenMP Loop interchange(4 threads),4,0.125,25,1629.97
-OpenMP Loop interchange(4 threads),4,0.125,26,1893.94
-OpenMP Loop interchange(4 threads),4,0.125,27,1642.59
-OpenMP Loop interchange(4 threads),4,0.125,28,1366.41
-OpenMP Loop interchange(4 threads),4,0.125,29,1719.2
-OpenMP Loop interchange(4 threads),4,0.125,30,1364.08
-OpenMP Loop interchange(8 threads),8,0.125,1,933.419
-OpenMP Loop interchange(8 threads),8,0.125,2,1115.79
-OpenMP Loop interchange(8 threads),8,0.125,3,1185.85
-OpenMP Loop interchange(8 threads),8,0.125,4,780.265
-OpenMP Loop interchange(8 threads),8,0.125,5,882.959
-OpenMP Loop interchange(8 threads),8,0.125,6,1053.72
-OpenMP Loop interchange(8 threads),8,0.125,7,1053.49
-OpenMP Loop interchange(8 threads),8,0.125,8,1261.81
-OpenMP Loop interchange(8 threads),8,0.125,9,858.044
-OpenMP Loop interchange(8 threads),8,0.125,10,1062.61
-OpenMP Loop interchange(8 threads),8,0.125,11,981.619
-OpenMP Loop interchange(8 threads),8,0.125,12,953.057
-OpenMP Loop interchange(8 threads),8,0.125,13,1054.88
-OpenMP Loop interchange(8 threads),8,0.125,14,823.902
-OpenMP Loop interchange(8 threads),8,0.125,15,1067.58
-OpenMP Loop interchange(8 threads),8,0.125,16,1112.63
-OpenMP Loop interchange(8 threads),8,0.125,17,1099.64
-OpenMP Loop interchange(8 threads),8,0.125,18,989.779
-OpenMP Loop interchange(8 threads),8,0.125,19,856.997
-OpenMP Loop interchange(8 threads),8,0.125,20,1099.84
-OpenMP Loop interchange(8 threads),8,0.125,21,1049.15
-OpenMP Loop interchange(8 threads),8,0.125,22,1070.86
-OpenMP Loop interchange(8 threads),8,0.125,23,1038.29
-OpenMP Loop interchange(8 threads),8,0.125,24,1001.23
-OpenMP Loop interchange(8 threads),8,0.125,25,1160.77
-OpenMP Loop interchange(8 threads),8,0.125,26,1145.73
-OpenMP Loop interchange(8 threads),8,0.125,27,1145.27
-OpenMP Loop interchange(8 threads),8,0.125,28,1071.47
-OpenMP Loop interchange(8 threads),8,0.125,29,1033.4
-OpenMP Loop interchange(8 threads),8,0.125,30,1026.7
+configuration,threads,spacing,run,runtime_ms,cpu_time_ms,average_cores
+Baseline,1,0.125,1,5159.68,5138.65,0.995926
+Baseline,1,0.125,2,5099.65,5091.33,0.998368
+Baseline,1,0.125,3,5103.18,5093.17,0.99804
+Baseline,1,0.125,4,5179.29,5148.96,0.994144
+Baseline,1,0.125,5,5134.53,5122.81,0.997719
+Baseline,1,0.125,6,5017.32,5013.42,0.999224
+Baseline,1,0.125,7,5121.13,5107.67,0.997371
+Baseline,1,0.125,8,5269.39,5153.08,0.977927
+Baseline,1,0.125,9,5146.66,5128.68,0.996505
+Baseline,1,0.125,10,5224.0,5170.83,0.989822
+Baseline,1,0.125,11,5136.36,5122.03,0.997209
+Baseline,1,0.125,12,5263.55,5204.0,0.988685
+Baseline,1,0.125,13,5454.89,5247.21,0.961927
+Baseline,1,0.125,14,5085.39,5075.42,0.998038
+Baseline,1,0.125,15,5034.36,5030.26,0.999185
+Baseline,1,0.125,16,5005.86,5005.05,0.999838
+Baseline,1,0.125,17,5173.97,5122.82,0.990113
+Baseline,1,0.125,18,5116.08,5109.25,0.998665
+Baseline,1,0.125,19,5122.98,5113.33,0.998115
+Baseline,1,0.125,20,5157.16,5137.87,0.996259
+Baseline,1,0.125,21,5171.42,5156.32,0.997082
+Baseline,1,0.125,22,5140.2,5126.19,0.997275
+Baseline,1,0.125,23,5189.63,5165.72,0.995392
+Baseline,1,0.125,24,5221.97,5201.64,0.996106
+Baseline,1,0.125,25,5089.51,5085.43,0.999199
+Baseline,1,0.125,26,5253.55,5207.65,0.991264
+Baseline,1,0.125,27,5251.77,5213.59,0.99273
+Baseline,1,0.125,28,5242.6,5171.93,0.986519
+Baseline,1,0.125,29,5214.04,5191.94,0.99576
+Baseline,1,0.125,30,5588.89,5286.55,0.945903
+Loop interchange,1,0.125,1,5273.73,5146.52,0.975879
+Loop interchange,1,0.125,2,5033.93,5024.29,0.998086
+Loop interchange,1,0.125,3,5019.19,5011.24,0.998415
+Loop interchange,1,0.125,4,5122.06,5086.87,0.99313
+Loop interchange,1,0.125,5,5182.27,5116.92,0.987389
+Loop interchange,1,0.125,6,5026.48,5007.36,0.996195
+Loop interchange,1,0.125,7,5385.88,5161.58,0.958353
+Loop interchange,1,0.125,8,5112.45,5085.27,0.994685
+Loop interchange,1,0.125,9,4982.19,4975.19,0.998595
+Loop interchange,1,0.125,10,5129.37,5083.05,0.990968
+Loop interchange,1,0.125,11,5056.41,5044.07,0.997559
+Loop interchange,1,0.125,12,5105.82,5081.09,0.995155
+Loop interchange,1,0.125,13,5132.38,5105.34,0.99473
+Loop interchange,1,0.125,14,4992.25,4986.64,0.998875
+Loop interchange,1,0.125,15,4979.99,4973.89,0.998776
+Loop interchange,1,0.125,16,5081.72,5072.66,0.998218
+Loop interchange,1,0.125,17,5057.13,5050.5,0.998688
+Loop interchange,1,0.125,18,5074.64,5058.52,0.996825
+Loop interchange,1,0.125,19,5067.47,5053.27,0.997198
+Loop interchange,1,0.125,20,5057.19,5047.83,0.99815
+Loop interchange,1,0.125,21,5023.9,5013.6,0.997949
+Loop interchange,1,0.125,22,5058.53,5041.77,0.996688
+Loop interchange,1,0.125,23,5105.58,5091.56,0.997254
+Loop interchange,1,0.125,24,5096.3,5081.43,0.997083
+Loop interchange,1,0.125,25,5245.02,5124.59,0.977039
+Loop interchange,1,0.125,26,5105.79,5066.04,0.992214
+Loop interchange,1,0.125,27,5095.9,5086.26,0.998107
+Loop interchange,1,0.125,28,5100.07,5093.47,0.998706
+Loop interchange,1,0.125,29,5064.79,5055.07,0.998082
+Loop interchange,1,0.125,30,5089.31,5077.55,0.99769
+OpenMP (4 threads),4,0.125,1,1664.72,5625.44,3.37922
+OpenMP (4 threads),4,0.125,2,1436.09,5218.99,3.63417
+OpenMP (4 threads),4,0.125,3,2902.03,8010.27,2.76023
+OpenMP (4 threads),4,0.125,4,1673.56,5853.54,3.49765
+OpenMP (4 threads),4,0.125,5,1719.4,5776.74,3.35975
+OpenMP (4 threads),4,0.125,6,1439.67,5242.57,3.64151
+OpenMP (4 threads),4,0.125,7,1918.18,6793.94,3.54187
+OpenMP (4 threads),4,0.125,8,1753.88,6182.61,3.52511
+OpenMP (4 threads),4,0.125,9,1927.78,6261.91,3.24825
+OpenMP (4 threads),4,0.125,10,1798.1,5897.29,3.27974
+OpenMP (4 threads),4,0.125,11,1445.42,5252.98,3.63423
+OpenMP (4 threads),4,0.125,12,1857.95,6302.27,3.39206
+OpenMP (4 threads),4,0.125,13,2099.87,7479.42,3.56185
+OpenMP (4 threads),4,0.125,14,1763.43,6072.39,3.4435
+OpenMP (4 threads),4,0.125,15,2003.49,7231.13,3.60926
+OpenMP (4 threads),4,0.125,16,1617.92,5689.59,3.51662
+OpenMP (4 threads),4,0.125,17,1972.38,6920.19,3.50854
+OpenMP (4 threads),4,0.125,18,1626.68,5549.24,3.41139
+OpenMP (4 threads),4,0.125,19,1878.22,6165.59,3.28267
+OpenMP (4 threads),4,0.125,20,1435.84,5234.88,3.64586
+OpenMP (4 threads),4,0.125,21,1564.67,5590.53,3.57299
+OpenMP (4 threads),4,0.125,22,1590.09,6116.09,3.84638
+OpenMP (4 threads),4,0.125,23,1874.34,6142.56,3.27718
+OpenMP (4 threads),4,0.125,24,1697.06,5915.64,3.48583
+OpenMP (4 threads),4,0.125,25,1743.92,6148.62,3.52575
+OpenMP (4 threads),4,0.125,26,1978.95,6942.88,3.50837
+OpenMP (4 threads),4,0.125,27,1647.72,5866.27,3.56024
+OpenMP (4 threads),4,0.125,28,1759.43,5848.1,3.32387
+OpenMP (4 threads),4,0.125,29,1760.87,5837.76,3.31527
+OpenMP (4 threads),4,0.125,30,1817.29,6183.57,3.40264
+OpenMP (8 threads),8,0.125,1,1125.92,7173.02,6.37078
+OpenMP (8 threads),8,0.125,2,1041.32,6825.4,6.55453
+OpenMP (8 threads),8,0.125,3,1072.89,7187.68,6.69934
+OpenMP (8 threads),8,0.125,4,2710.06,11482.5,4.23699
+OpenMP (8 threads),8,0.125,5,993.038,6585.08,6.63125
+OpenMP (8 threads),8,0.125,6,1130.45,6911.83,6.11425
+OpenMP (8 threads),8,0.125,7,1084.34,7641.75,7.04738
+OpenMP (8 threads),8,0.125,8,952.166,6733.48,7.07175
+OpenMP (8 threads),8,0.125,9,1051.93,7382.62,7.01816
+OpenMP (8 threads),8,0.125,10,1028.31,7036.52,6.84279
+OpenMP (8 threads),8,0.125,11,1170.79,7525.4,6.42764
+OpenMP (8 threads),8,0.125,12,1031.15,7032.65,6.82018
+OpenMP (8 threads),8,0.125,13,1160.65,7887.72,6.79594
+OpenMP (8 threads),8,0.125,14,971.821,6983.11,7.1856
+OpenMP (8 threads),8,0.125,15,946.008,6630.82,7.00926
+OpenMP (8 threads),8,0.125,16,976.742,6245.68,6.39441
+OpenMP (8 threads),8,0.125,17,1095.28,7229.62,6.60072
+OpenMP (8 threads),8,0.125,18,957.691,6877.13,7.18095
+OpenMP (8 threads),8,0.125,19,1021.39,6306.19,6.1741
+OpenMP (8 threads),8,0.125,20,1044.88,6855.89,6.56141
+OpenMP (8 threads),8,0.125,21,1055.26,6512.83,6.17177
+OpenMP (8 threads),8,0.125,22,1148.87,7330.69,6.3808
+OpenMP (8 threads),8,0.125,23,1121.17,7327.53,6.53559
+OpenMP (8 threads),8,0.125,24,1024.32,6863.47,6.7005
+OpenMP (8 threads),8,0.125,25,1074.04,6920.43,6.44334
+OpenMP (8 threads),8,0.125,26,968.622,6663.94,6.87982
+OpenMP (8 threads),8,0.125,27,1121.07,7947.53,7.08921
+OpenMP (8 threads),8,0.125,28,1129.53,7508.87,6.64776
+OpenMP (8 threads),8,0.125,29,908.885,6250.52,6.87713
+OpenMP (8 threads),8,0.125,30,1107.61,6715.16,6.06275
+OpenMP Loop interchange (4 threads),4,0.125,1,2089.76,7414.68,3.54809
+OpenMP Loop interchange (4 threads),4,0.125,2,1674.81,5980.88,3.57108
+OpenMP Loop interchange (4 threads),4,0.125,3,1671.84,5922.52,3.54252
+OpenMP Loop interchange (4 threads),4,0.125,4,2041.78,7363.78,3.60655
+OpenMP Loop interchange (4 threads),4,0.125,5,1982.17,7256.84,3.66106
+OpenMP Loop interchange (4 threads),4,0.125,6,1726.56,6059.8,3.50976
+OpenMP Loop interchange (4 threads),4,0.125,7,2109.77,7407.73,3.51115
+OpenMP Loop interchange (4 threads),4,0.125,8,2058.98,7472.3,3.62913
+OpenMP Loop interchange (4 threads),4,0.125,9,1777.29,6801.15,3.8267
+OpenMP Loop interchange (4 threads),4,0.125,10,1712.02,5921.35,3.45869
+OpenMP Loop interchange (4 threads),4,0.125,11,2054.96,7395.36,3.59878
+OpenMP Loop interchange (4 threads),4,0.125,12,1775.31,6861.12,3.86474
+OpenMP Loop interchange (4 threads),4,0.125,13,1727.74,6433.44,3.72361
+OpenMP Loop interchange (4 threads),4,0.125,14,2044.72,7421.13,3.6294
+OpenMP Loop interchange (4 threads),4,0.125,15,1755.14,6729.34,3.83408
+OpenMP Loop interchange (4 threads),4,0.125,16,1745.11,6018.88,3.449
+OpenMP Loop interchange (4 threads),4,0.125,17,1886.86,7072.02,3.74804
+OpenMP Loop interchange (4 threads),4,0.125,18,1701.96,5918.35,3.47738
+OpenMP Loop interchange (4 threads),4,0.125,19,1677.59,6002.23,3.57789
+OpenMP Loop interchange (4 threads),4,0.125,20,1735.71,5986.74,3.44917
+OpenMP Loop interchange (4 threads),4,0.125,21,2107.47,7424.93,3.52314
+OpenMP Loop interchange (4 threads),4,0.125,22,1777.81,6610.11,3.71812
+OpenMP Loop interchange (4 threads),4,0.125,23,1897.84,6994.91,3.68573
+OpenMP Loop interchange (4 threads),4,0.125,24,1673.64,5964.73,3.56393
+OpenMP Loop interchange (4 threads),4,0.125,25,1714.43,6115.65,3.56717
+OpenMP Loop interchange (4 threads),4,0.125,26,1550.53,5650.07,3.64397
+OpenMP Loop interchange (4 threads),4,0.125,27,1987.37,7474.73,3.76112
+OpenMP Loop interchange (4 threads),4,0.125,28,1997.35,7312.44,3.66108
+OpenMP Loop interchange (4 threads),4,0.125,29,1990.22,7307.66,3.67178
+OpenMP Loop interchange (4 threads),4,0.125,30,2048.67,7405.22,3.61465
+OpenMP Loop interchange (8 threads),8,0.125,1,1156.93,6965.91,6.02106
+OpenMP Loop interchange (8 threads),8,0.125,2,1012.26,7239.87,7.15222
+OpenMP Loop interchange (8 threads),8,0.125,3,1034.86,7292.48,7.04681
+OpenMP Loop interchange (8 threads),8,0.125,4,1175.94,7495.45,6.37398
+OpenMP Loop interchange (8 threads),8,0.125,5,1148.61,8204.19,7.14268
+OpenMP Loop interchange (8 threads),8,0.125,6,1034.47,7720.66,7.46342
+OpenMP Loop interchange (8 threads),8,0.125,7,1162.42,7631.79,6.56541
+OpenMP Loop interchange (8 threads),8,0.125,8,1048.93,7617.0,7.26172
+OpenMP Loop interchange (8 threads),8,0.125,9,1091.84,8096.68,7.41564
+OpenMP Loop interchange (8 threads),8,0.125,10,1110.42,8176.74,7.36366
+OpenMP Loop interchange (8 threads),8,0.125,11,1193.96,8346.61,6.99071
+OpenMP Loop interchange (8 threads),8,0.125,12,1148.32,8265.28,7.19774
+OpenMP Loop interchange (8 threads),8,0.125,13,1078.77,7252.29,6.72276
+OpenMP Loop interchange (8 threads),8,0.125,14,1098.63,7637.93,6.95221
+OpenMP Loop interchange (8 threads),8,0.125,15,1095.83,8071.44,7.36558
+OpenMP Loop interchange (8 threads),8,0.125,16,1116.72,7802.4,6.98688
+OpenMP Loop interchange (8 threads),8,0.125,17,1068.36,7209.96,6.74864
+OpenMP Loop interchange (8 threads),8,0.125,18,1045.66,6989.9,6.68468
+OpenMP Loop interchange (8 threads),8,0.125,19,1020.19,7012.56,6.87375
+OpenMP Loop interchange (8 threads),8,0.125,20,1131.74,7654.04,6.76305
+OpenMP Loop interchange (8 threads),8,0.125,21,1078.04,7995.92,7.41711
+OpenMP Loop interchange (8 threads),8,0.125,22,1127.42,6924.22,6.14164
+OpenMP Loop interchange (8 threads),8,0.125,23,1093.18,7149.14,6.53977
+OpenMP Loop interchange (8 threads),8,0.125,24,1086.93,8167.7,7.5145
+OpenMP Loop interchange (8 threads),8,0.125,25,1091.45,7587.14,6.95145
+OpenMP Loop interchange (8 threads),8,0.125,26,1082.47,7500.24,6.92884
+OpenMP Loop interchange (8 threads),8,0.125,27,1153.11,8265.79,7.16825
+OpenMP Loop interchange (8 threads),8,0.125,28,1103.74,7599.77,6.88547
+OpenMP Loop interchange (8 threads),8,0.125,29,1102.21,7940.3,7.204
+OpenMP Loop interchange (8 threads),8,0.125,30,1044.93,7484.87,7.16302

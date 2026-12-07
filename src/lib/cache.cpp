@@ -22,6 +22,8 @@
 
 #include <chrono>
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 #ifdef _OPENMP
 #include <omp.h>
 #endif
@@ -492,15 +494,16 @@ void cache::populate(const model &m, const precalculate &p, const szv &atom_type
 	szv_grid ig(m, gd_reduced, cutoff_sqr);
 
 	auto start = std::chrono::steady_clock::now();
+	auto cpu_start = std::clock();
 
 #pragma omp parallel
 	{
 		flv affinities(needed.size());
 
 #pragma omp for collapse(2) schedule(static)
-		for (sz z = 0; z < nz; ++z) {
+		for (sz x = 0; x < nx; ++x) {
 			for (sz y = 0; y < ny; ++y) {
-				for (sz x = 0; x < nx; ++x) {
+				for (sz z = 0; z < nz; ++z) {
 					std::fill(affinities.begin(), affinities.end(), 0);
 					vec probe_coords; probe_coords = g.index_to_argument(x, y, z);
 					const szv& possibilities = ig.possibilities(probe_coords);
@@ -528,13 +531,30 @@ void cache::populate(const model &m, const precalculate &p, const szv &atom_type
 			}
 		}
 	}
+	auto cpu_end = std::clock();
 	auto end = std::chrono::steady_clock::now();
+
+	double cpu_ms =
+		1000.0 * (cpu_end - cpu_start) / CLOCKS_PER_SEC;
 
 	double elapsed =
 		std::chrono::duration<double, std::milli>(
 			end - start
 		).count();
 
+
+	double average_cores = cpu_ms / elapsed;
+
+	std::cerr << "\nGRID_CPU_TIME_MS: "
+			  << cpu_ms << std::endl;
+
+	std::cerr << "GRID_AVERAGE_CORES: "
+			  << average_cores << std::endl;
+
 	std::cerr << "\nGRID_LOOP_RUNTIME_MS: "
 			  << elapsed << std::endl;
+
+	if (std::getenv("GRID_ONLY") != nullptr) {
+		std::exit(EXIT_SUCCESS);
+	}
 }
